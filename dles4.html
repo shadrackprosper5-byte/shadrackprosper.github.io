@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>dles</title>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EduRise – Poor Learning Facilities</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet" />
+    <style>
+        /* ───────── RESET & BASE ───────── */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Inter", sans-serif;
+            background: #f8faff;
+            color: #1e1e2f;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ───────── BUTTONS ───────── */
+        .btn-primary {
+            display: inline-block;
+            background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+            color: #fff;
+            padding: 14px 40px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.05rem;
+            letter-spacing: 0.3px;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 28px rgba(108, 92, 231, 0.35);
+            border: none;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 14px 36px rgba(108, 92, 231, 0.45);
+        }
+
+        .btn-whatsapp {
+            background: #25d366;
+            box-shadow: 0 8px 28px rgba(37, 211, 102, 0.35);
+        }
+
+        .btn-whatsapp:hover {
+            background: #128c7e;
+            box-shadow: 0 14px 36px rgba(37, 211, 102, 0.45);
+        }
+
+        /* ───────── FLOATING WHATSAPP ───────── */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25d366;
+            color: #fff;
+            border-radius: 50%;
+            width: 64px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.4rem;
+            box-shadow: 0 4px 24px rgba(37, 211, 102, 0.5);
+            z-index: 1000;
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.12);
+            color: #fff;
+            background: #128c7e;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5);
+            }
+            70% {
+                box-shadow: 0 0 0 15px rgba(37, 211, 102, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+            }
+        }
+
+        /* ───────── HEADER / NAV ───────── */
+        .navbar {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            box-shadow: 0 2px 24px rgba(0, 0, 0, 0.06);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 999;
+            padding: 14px 0;
+            transition: all 0.3s ease;
+        }
+
+        .navbar .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 1.7rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #6c5ce7, #00cec9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.5px;
+        }
+
+        .logo i {
+            -webkit-text-fill-color: #6c5ce7;
+            margin-right: 6px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+            font-weight: 500;
+        }
+
+        .nav-links a {
+            color: #2d2d44;
+            transition: color 0.25s;
+            font-size: 0.95rem;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: "";
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2.5px;
+            background: linear-gradient(90deg, #6c5ce7, #00cec9);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: #6c5ce7;
+        }
+
+        .hamburger {
+            display: none;
+            font-size: 1.8rem;
+            color: #2d2d44;
+            cursor: pointer;
+            transition: color 0.25s;
+        }
+
+        .hamburger:hover {
+            color: #6c5ce7;
+        }
+
+        /* ───────── HERO ───────── */
+        .hero {
+            padding: 140px 0 80px;
+            background: linear-gradient(145deg, #f0f3ff 0%, #ffffff 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: -30%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(108, 92, 231, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            bottom: -20%;
+            left: -5%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(0, 206, 201, 0.07) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-content h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 18px;
+            color: #1e1e2f;
+        }
+
+        .hero-content h1 .highlight {
+            background: linear-gradient(135deg, #6c5ce7, #00cec9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: #4a4a6a;
+            max-width: 520px;
+            margin-bottom: 32px;
+            font-weight: 400;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 24px;
+        }
+
+        .hero-stats .stat {
+            text-align: center;
+        }
+
+        .hero-stats .stat .number {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #6c5ce7;
+        }
+
+        .hero-stats .stat .label {
+            font-size: 0.9rem;
+            color: #6a6a8a;
+            font-weight: 500;
+        }
+
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-visual .illustration {
+            width: 100%;
+            max-width: 480px;
+            border-radius: 32px;
+            background: linear-gradient(135deg, #6c5ce7, #a29bfe, #00cec9);
+            padding: 48px 36px;
+            text-align: center;
+            color: #fff;
+            box-shadow: 0 30px 60px rgba(108, 92, 231, 0.25);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-16px);
+            }
+        }
+
+        .hero-visual .illustration i {
+            font-size: 5rem;
+            margin-bottom: 16px;
+            opacity: 0.9;
+        }
+
+        .hero-visual .illustration h3 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .hero-visual .illustration p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        /* ───────── SECTION TITLES ───────── */
+        .section-title {
+            text-align: center;
+            margin-bottom: 56px;
+        }
+
+        .section-title h2 {
+            font-size: 2.6rem;
+            font-weight: 800;
+            color: #1e1e2f;
+            margin-bottom: 10px;
+        }
+
+        .section-title h2 .accent {
+            background: linear-gradient(135deg, #6c5ce7, #00cec9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-title p {
+            color: #5a5a7a;
+            font-size: 1.1rem;
+            max-width: 620px;
+            margin: 0 auto;
+        }
+
+        /* ───────── CARDS GRID ───────── */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 28px;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 32px 26px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+            transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            border: 1px solid rgba(108, 92, 231, 0.06);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #6c5ce7, #00cec9);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 48px rgba(108, 92, 231, 0.12);
+            border-color: rgba(108, 92, 231, 0.15);
+        }
+
+        .card .icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            color: #fff;
+            margin-bottom: 18px;
+            background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+        }
+
+        .card .icon.green {
+            background: linear-gradient(135deg, #00b894, #00cec9);
+        }
+
+        .card .icon.orange {
+            background: linear-gradient(135deg, #fdcb6e, #f39c12);
+        }
+
+        .card .icon.pink {
+            background: linear-gradient(135deg, #fd79a8, #e84393);
+        }
+
+        .card .number-badge {
+            position: absolute;
+            top: 16px;
+            right: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: rgba(108, 92, 231, 0.25);
+            background: rgba(108, 92, 231, 0.06);
+            padding: 4px 12px;
+            border-radius: 30px;
+        }
+
+        /* ───────── VIDEO SECTION ───────── */
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .video-card {
+            background: #fff;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(0, 0, 0, 0.04);
+        }
+
+        .video-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 48px rgba(0, 0, 0, 0.08);
+        }
+
+        .video-wrapper {
+            aspect-ratio: 16 / 9;
+            width: 100%;
+            background: #1e1e2f;
+        }
+
+        .video-wrapper iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            display: block;
+        }
+
+        .video-card .content {
+            padding: 22px 24px 28px;
+        }
+
+        .video-card .content h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #1e1e2f;
+            margin-bottom: 6px;
+        }
+
+        .video-card .content p {
+            color: #5a5a7a;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* ───────── SECTION BACKGROUNDS ───────── */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-alt {
+            background: #f8faff;
+        }
+
+        .section-light {
+            background: #ffffff;
+        }
+
+        /* ───────── CAUSES / CONSEQUENCES / SOLUTIONS ICONS ───────── */
+        #causes .card .icon {
+            background: linear-gradient(135deg, #fd79a8, #e84393);
+        }
+        #consequences .card .icon {
+            background: linear-gradient(135deg, #fdcb6e, #e17055);
+        }
+        #solutions .card .icon {
+            background: linear-gradient(135deg, #00b894, #00cec9);
+        }
+
+        /* ───────── CTA ───────── */
+        .cta-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #1e1e2f, #2d2d44);
+            color: #fff;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 2.6rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .cta-section h2 .highlight {
+            background: linear-gradient(135deg, #a29bfe, #00cec9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .cta-section p {
+            font-size: 1.15rem;
+            opacity: 0.8;
+            max-width: 600px;
+            margin: 0 auto 32px;
+        }
+
+        .cta-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            justify-content: center;
+        }
+
+        /* ───────── FOOTER ───────── */
+        .footer {
+            background: #141425;
+            color: rgba(255, 255, 255, 0.7);
+            padding: 40px 0 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .footer .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer .logo {
+            -webkit-text-fill-color: #fff;
+            font-size: 1.4rem;
+        }
+
+        .footer .logo i {
+            -webkit-text-fill-color: #a29bfe;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 24px;
+            list-style: none;
+        }
+
+        .footer-links a {
+            transition: color 0.25s;
+            font-size: 0.9rem;
+        }
+
+        .footer-links a:hover {
+            color: #a29bfe;
+        }
+
+        .footer .copy {
+            font-size: 0.85rem;
+            opacity: 0.6;
+            width: 100%;
+            text-align: center;
+            margin-top: 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 16px;
+        }
+
+        /* ───────── SCROLL ANIMATION ───────── */
+        .reveal {
+            opacity: 0;
+            transform: translateY(48px);
+            transition: all 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ───────── RESPONSIVE ───────── */
+        @media (max-width: 992px) {
+            .hero .container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-content p {
+                margin: 0 auto 32px;
+            }
+
+            .hero-actions {
+                justify-content: center;
+            }
+
+            .hero-stats {
+                justify-content: center;
+            }
+
+            .hero-visual .illustration {
+                max-width: 360px;
+                padding: 32px 24px;
+            }
+
+            .hero-content h1 {
+                font-size: 2.6rem;
+            }
+
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                background: rgba(255, 255, 255, 0.98);
+                backdrop-filter: blur(14px);
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                padding: 24px 32px;
+                gap: 16px;
+                box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+                border-radius: 0 0 24px 24px;
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .hero {
+                padding: 120px 0 60px;
+            }
+
+            .hero-content h1 {
+                font-size: 2.1rem;
+            }
+
+            .hero-stats {
+                gap: 24px;
+                flex-wrap: wrap;
+            }
+
+            .hero-stats .stat .number {
+                font-size: 1.8rem;
+            }
+
+            .cards-grid,
+            .video-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section {
+                padding: 56px 0;
+            }
+
+            .section-title {
+                margin-bottom: 36px;
+            }
+
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+
+            .cta-section h2 {
+                font-size: 2rem;
+            }
+
+            .footer .container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .footer-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .whatsapp-float {
+                width: 56px;
+                height: 56px;
+                font-size: 2rem;
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-content h1 {
+                font-size: 1.8rem;
+            }
+
+            .hero-visual .illustration {
+                padding: 24px 16px;
+            }
+
+            .hero-visual .illustration i {
+                font-size: 3.6rem;
+            }
+
+            .btn-primary {
+                padding: 12px 28px;
+                font-size: 0.95rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ─── NAVBAR ─── -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <a href="#" class="logo"><i class="fas fa-graduation-cap"></i>EduRise</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#causes">Causes</a></li>
+                <li><a href="#consequences">Consequences</a></li>
+                <li><a href="#solutions">Solutions</a></li>
+                <li><a href="#videos">Videos</a></li>
+                <li><a href="#cta">Act Now</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ─── FLOATING WHATSAPP BUTTON ─── -->
+    <a href="https://wa.me/2348103266559" class="whatsapp-float" target="_blank" rel="noopener noreferrer" title="Chat with us on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- ─── HERO ─── -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>
+                    Empowering Students<br />
+                    <span class="highlight">Beyond Broken Classrooms</span>
+                </h1>
+                <p>
+                    Poor learning facilities steal futures. We expose the root causes,
+                    reveal the real consequences, and deliver 10 powerful solutions
+                    to rebuild education for every student.
+                </p>
+                <div class="hero-actions">
+                    <a href="#solutions" class="btn-primary">
+                        <i class="fas fa-lightbulb" style="margin-right: 8px;"></i> Explore Solutions
+                    </a>
+                    <a href="https://wa.me/2348103266559" target="_blank" rel="noopener noreferrer" class="btn-primary btn-whatsapp">
+                        <i class="fab fa-whatsapp" style="margin-right: 8px;"></i> WhatsApp Us
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <div class="number">10</div>
+                        <div class="label">Causes</div>
+                    </div>
+                    <div class="stat">
+                        <div class="number">10</div>
+                        <div class="label">Consequences</div>
+                    </div>
+                    <div class="stat">
+                        <div class="number">10</div>
+                        <div class="label">Solutions</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="illustration">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                    <h3>Every Child Deserves</h3>
+                    <p>A safe, modern, and inspiring place to learn.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── CAUSES ─── -->
+    <section class="section section-alt" id="causes">
+        <div class="container">
+            <div class="section-title reveal">
+                <h2>🔍 <span class="accent">10 Root Causes</span> of Poor Learning Facilities</h2>
+                <p>Understanding the systemic failures that hold students back.</p>
+            </div>
+            <div class="cards-grid">
+                <div class="card reveal"><div class="icon"><i class="fas fa-school"></i></div><span class="number-badge">01</span><h3>Inadequate Infrastructure</h3><p>Dilapidated buildings, leaking roofs, and crumbling walls create unsafe and distracting learning environments.</p></div>
+                <div class="card reveal"><div class="icon"><i class="fas fa-lightbulb"></i></div><span class="number-badge">02</span><h3>Lack of Proper Lighting</h3><p>Poor or no artificial lighting strains eyes, reduces concentration, and makes evening study nearly impossible.</p></div>
+                <div class="card reveal"><div class="icon"><i class="fas fa-wind"></i></div><span class="number-badge">03</span><h3>Poor Ventilation</h3><p>Stuffy, overheated classrooms with no fresh air lead to drowsiness, headaches, and increased illness.</p></div>
+                <div class="card reveal"><div class="icon"><i class="fas fa-book"></i></div><span class="number-badge">04</span><h3>Insufficient Learning Materials</h3><p>Shortage of textbooks, lab equipment, and stationery forces students to share or go without.</p></div>
+                <div class="card reveal"><div class="icon"><i class="fas fa-users"></i></div><span class="number-badge">05</span><h3>Overcrowded Classrooms</h3><p>50+ students in a single room makes individual attention impossible and amplifies noise and stress.</p></div>
+                <div class="card reveal"><div class="icon"><i class="fas fa-laptop"></i></div><span class="number-badge">06</span><h3>Lack of Technology</h3><p>No computers, internet, or digital tools leave students disconnected from 21st‑century learning.</p></div>
+                <div class="card reveal"><div class="icon"><i class="fas fa-toilet"></i></div><span class="number-badge">07</span><h3>Poor Sanitation Facilities</h3><p>Unhygienic toilets and lack of clean water cause health problems and force students to stay home.</p></div>
+                <div class="card reveal"><div class="icon"><i class="fas fa-chair"></i></div><span class="number-badge">08</span><h3>Inadequate Furniture</h3><p>Broken desks and chairs cause discomfort, poor posture, and make it hard to focus on lessons.</p></div>
+                <div class="card reveal"><div class="icon"><i class="fas fa-archive"></i></div><span class="number-badge">09</span><h3>Lack of Libraries</h3><p>No access to reference books, journals, or quiet study spaces limits research and self‑learning.</p></div>
+                <div class="card reveal"><div class="icon"><i class="fas fa-tools"></i></div><span class="number-badge">10</span><h3>Poor Maintenance</h3><p>Neglected repairs, broken windows, and faded chalkboards make schools feel abandoned and unwelcoming.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── CONSEQUENCES ─── -->
+    <section class="section section-light" id="consequences">
+        <div class="container">
+            <div class="section-title reveal">
+                <h2>⚠️ <span class="accent">10 Devastating Consequences</span> for Students</h2>
+                <p>The real cost of failing to provide decent learning spaces.</p>
+            </div>
+            <div class="cards-grid">
+                <div class="card reveal"><div class="icon orange"><i class="fas fa-chart-line"></i></div><span class="number-badge">01</span><h3>Low Academic Performance</h3><p>Without proper facilities, students struggle to grasp concepts, leading to consistently poor grades.</p></div>
+                <div class="card reveal"><div class="icon orange"><i class="fas fa-user-slash"></i></div><span class="number-badge">02</span><h3>High Dropout Rates</h3><p>Frustration and hopelessness push many students to leave school before completing their education.</p></div>
+                <div class="card reveal"><div class="icon orange"><i class="fas fa-brain"></i></div><span class="number-badge">03</span><h3>Poor Concentration</h3><p>Noise, heat, and discomfort make it nearly impossible to focus during lessons or study sessions.</p></div>
+                <div class="card reveal"><div class="icon orange"><i class="fas fa-heartbeat"></i></div><span class="number-badge">04</span><h3>Health Issues</h3><p>Poor sanitation, dust, and mold cause respiratory infections, allergies, and chronic illnesses.</p></div>
+                <div class="card reveal"><div class="icon orange"><i class="fas fa-frown"></i></div><span class="number-badge">05</span><h3>Lack of Motivation</h3><p>Dreary environments kill curiosity and the desire to learn, turning school into a daily chore.</p></div>
+                <div class="card reveal"><div class="icon orange"><i class="fas fa-stress"></i></div><span class="number-badge">06</span><h3>Increased Stress</h3><p>Constant struggles with inadequate resources create anxiety, burnout, and mental fatigue.</p></div>
+                <div class="card reveal"><div class="icon orange"><i class="fas fa-tools"></i></div><span class="number-badge">07</span><h3>Poor Skill Development</h3><p>Lack of labs and practical tools means students graduate without essential hands‑on skills.</p></div>
+                <div class="card reveal"><div class="icon orange"><i class="fas fa-briefcase"></i></div><span class="number-badge">08</span><h3>Limited Career Opportunities</h3><p>Substandard education closes doors to higher studies and well‑paying jobs in the future.</p></div>
+                <div class="card reveal"><div class="icon orange"><i class="fas fa-self-esteem"></i></div><span class="number-badge">09</span><h3>Low Self‑Esteem</h3><p>Constant comparison with better‑equipped schools makes students feel inferior and unworthy.</p></div>
+                <div class="card reveal"><div class="icon orange"><i class="fas fa-wifi"></i></div><span class="number-badge">10</span><h3>Digital Divide</h3><p>No access to technology leaves students digitally illiterate in a world that runs on computers.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── SOLUTIONS ─── -->
+    <section class="section section-alt" id="solutions">
+        <div class="container">
+            <div class="section-title reveal">
+                <h2>💡 <span class="accent">10 Powerful Solutions</span> to Transform Education</h2>
+                <p>Actionable steps to build the schools every student deserves.</p>
+            </div>
+            <div class="cards-grid">
+                <div class="card reveal"><div class="icon green"><i class="fas fa-hand-holding-usd"></i></div><span class="number-badge">01</span><h3>Increased Government Funding</h3><p>Allocate budgets specifically for infrastructure, maintenance, and modern learning tools in public schools.</p></div>
+                <div class="card reveal"><div class="icon green"><i class="fas fa-hands-helping"></i></div><span class="number-badge">02</span><h3>Community Involvement</h3><p>Parents, alumni, and local businesses can volunteer time, funds, and resources to upgrade facilities.</p></div>
+                <div class="card reveal"><div class="icon green"><i class="fas fa-microchip"></i></div><span class="number-badge">03</span><h3>Technology Integration</h3><p>Provide computers, tablets, projectors, and high‑speed internet to bridge the digital gap.</p></div>
+                <div class="card reveal"><div class="icon green"><i class="fas fa-hard-hat"></i></div><span class="number-badge">04</span><h3>Infrastructure Renovation</h3><p>Repair roofs, walls, windows, and electrical systems to create safe, functional classrooms.</p></div>
+                <div class="card reveal"><div class="icon green"><i class="fas fa-chalkboard-teacher"></i></div><span class="number-badge">05</span><h3>Teacher Training &amp; Support</h3><p>Train educators to make the most of limited resources and advocate for better facilities.</p></div>
+                <div class="card reveal"><div class="icon green"><i class="fas fa-child"></i></div><span class="number-badge">06</span><h3>Student Support Programs</h3><p>Offer counseling, mentorship, and extra‑curricular activities to boost morale and engagement.</p></div>
+                <div class="card reveal"><div class="icon green"><i class="fas fa-handshake"></i></div><span class="number-badge">07</span><h3>Public‑Private Partnerships</h3><p>Collaborate with corporations and NGOs to fund smart classrooms and lab equipment.</p></div>
+                <div class="card reveal"><div class="icon green"><i class="fas fa-broom"></i></div><span class="number-badge">08</span><h3>Regular Maintenance Schedules</h3><p>Establish routine inspections and repairs to keep facilities clean, safe, and functional.</p></div>
+                <div class="card reveal"><div class="icon green"><i class="fas fa-pencil-ruler"></i></div><span class="number-badge">09</span><h3>Modern Learning Tools</h3><p>Introduce interactive whiteboards, science kits, and art supplies to make lessons engaging.</p></div>
+                <div class="card reveal"><div class="icon green"><i class="fas fa-gavel"></i></div><span class="number-badge">10</span><h3>Policy &amp; Legislative Reforms</h3><p>Enforce minimum facility standards and hold authorities accountable for school conditions.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── VIDEO RESOURCES ─── -->
+    <section class="section section-light" id="videos">
+        <div class="container">
+            <div class="section-title reveal">
+                <h2>📺 <span class="accent">Watch & Learn</span></h2>
+                <p>Visual insights into the global education crisis and how we can fix it.</p>
+            </div>
+            <div class="video-grid">
+                <!-- Video 1 -->
+                <div class="video-card reveal">
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/SFnMTHhKdkw" allowfullscreen loading="lazy"></iframe>
+                    </div>
+                    <div class="content">
+                        <h3>Every Kid Needs a Champion</h3>
+                        <p>Rita Pierson on the power of connection and support in education.</p>
+                    </div>
+                </div>
+                <!-- Video 2 -->
+                <div class="video-card reveal">
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/RwgS7wCk3o0" allowfullscreen loading="lazy"></iframe>
+                    </div>
+                    <div class="content">
+                        <h3>Innovative School Designs</h3>
+                        <p>How architecture and infrastructure impact student learning outcomes.</p>
+                    </div>
+                </div>
+                <!-- Video 3 -->
+                <div class="video-card reveal">
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/4Vp_6fPp-4U" allowfullscreen loading="lazy"></iframe>
+                    </div>
+                    <div class="content">
+                        <h3>Transforming Education</h3>
+                        <p>Global solutions to provide quality education for every child.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── CTA ─── -->
+    <section class="cta-section" id="cta">
+        <div class="container">
+            <h2>🚀 <span class="highlight">Be the Change</span> for a Student Today</h2>
+            <p>
+                Every voice matters. Share this knowledge, advocate for better schools,
+                and help build a future where no child is left behind.
+            </p>
+            <div class="cta-actions">
+                <a href="#home" class="btn-primary">
+                    <i class="fas fa-arrow-up" style="margin-right: 8px;"></i> Take Action Now
+                </a>
+                <a href="https://wa.me/2348103266559" target="_blank" rel="noopener noreferrer" class="btn-primary btn-whatsapp">
+                    <i class="fab fa-whatsapp" style="margin-right: 8px;"></i> Contact us on WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── FOOTER ─── -->
+    <footer class="footer">
+        <div class="container">
+            <a href="#" class="logo"><i class="fas fa-graduation-cap"></i>EduRise</a>
+            <ul class="footer-links">
+                <li><a href="#causes">Causes</a></li>
+                <li><a href="#consequences">Consequences</a></li>
+                <li><a href="#solutions">Solutions</a></li>
+                <li><a href="#videos">Videos</a></li>
+                <li><a href="#cta">Act Now</a></li>
+            </ul>
+            <div class="copy">
+                &copy; 2026 EduRise — Built for students, by advocates. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ─── JAVASCRIPT ─── -->
+    <script>
+        // ─── Hamburger Toggle ───
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('open');
+            const icon = hamburger.querySelector('i');
+            icon.className = navLinks.classList.contains('open') ? 'fas fa-times' : 'fas fa-bars';
+        });
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('open');
+                document.querySelector('#hamburger i').className = 'fas fa-bars';
+            });
+        });
+
+        // ─── Scroll Reveal ───
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // ─── Navbar shadow ───
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            navbar.style.boxShadow = window.scrollY > 60 ?
+                '0 4px 32px rgba(0,0,0,0.08)' :
+                '0 2px 24px rgba(0,0,0,0.06)';
+        });
+
+        // ─── Smooth anchor scroll ───
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+</body>
+</html>
